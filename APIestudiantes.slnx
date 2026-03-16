@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="APIestudiantes/APIestudiantes.csproj" />
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infraestructure/Infraestructure.csproj" />
+</Solution>

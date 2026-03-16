@@ -1,0 +1,48 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# NuGet packages (when using local packages folder)
+packages/
+!**/packages/build/
+
+# .NET generated files
+*.pdb
+*.cache
+*.ilk
+*.log
+*.tlog
+*.tmp
+*.temp
+
+# Test and coverage artifacts
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Publish output
+publish/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets/config overrides (optional)
+*.local.json
