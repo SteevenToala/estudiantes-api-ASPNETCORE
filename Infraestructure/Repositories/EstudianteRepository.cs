@@ -27,13 +27,19 @@ namespace Infraestructure.Repositories
         }
         public async Task UpdateAsync(Estudiante estudiante)
         {
+            var exists = await _context.Estudiantes.AnyAsync(x => x.id == estudiante.id);
+            if (!exists)
+                throw new KeyNotFoundException("Estudiante no encontrado");
+
             _context.Estudiantes.Update(estudiante);
             await _context.SaveChangesAsync();
         }
         public async Task DeleteAsync(int id)
         {
             var p = await _context.Estudiantes.FindAsync(id);
-            if (p == null) return;
+            if (p == null)
+                throw new KeyNotFoundException("Estudiante no encontrado");
+
             _context.Estudiantes.Remove(p);
             await _context.SaveChangesAsync();
         }

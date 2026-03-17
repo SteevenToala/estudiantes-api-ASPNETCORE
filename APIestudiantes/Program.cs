@@ -2,7 +2,9 @@ using Application.Services;
 using Domain.Interfaces;
 using Infraestructure.Data;
 using Infraestructure.Repositories;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
@@ -29,6 +31,27 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseExceptionHandler(handler =>
+{
+    handler.Run(async context =>
+    {
+        var feature = context.Features.Get<IExceptionHandlerFeature>();
+        var exception = feature?.Error;
+
+        context.Response.ContentType = "application/json";
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+
+        var response = new
+        {
+            message = "Ha ocurrido un error interno en el servidor.",
+            detail = app.Environment.IsDevelopment() ? exception?.Message : null
+        };
+
+        var payload = JsonSerializer.Serialize(response);
+        await context.Response.WriteAsync(payload);
+    });
+});
 
 app.UseCors("AllowAll");
 app.UseAuthorization();

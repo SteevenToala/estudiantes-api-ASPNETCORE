@@ -23,7 +23,7 @@ namespace Infraestructure.Data
                 e.Property(x => x.nombres).HasMaxLength(100).IsRequired();
                 e.Property(x => x.apellidos).HasMaxLength(100).IsRequired();
                 e.Property(x => x.direccion).HasMaxLength(100).IsRequired();
-                e.Property(x => x.edad).HasColumnType("int");
+                e.Property(x => x.fechaNacimiento).HasColumnType("date").IsRequired();
             });
         }
     }
