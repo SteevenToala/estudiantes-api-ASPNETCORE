@@ -19,6 +19,16 @@ namespace Infraestructure.Repositories
        => await _context.Estudiantes.AsNoTracking().ToListAsync();
         public async Task<Estudiante?> GetByIdAsync(int id)
        => await _context.Estudiantes.FindAsync(id);
+        public async Task<bool> CedulaExistsAsync(string cedula, int? excludingId = null)
+        {
+            var query = _context.Estudiantes.AsNoTracking().Where(x => x.cedula == cedula);
+            if (excludingId.HasValue)
+            {
+                query = query.Where(x => x.id != excludingId.Value);
+            }
+
+            return await query.AnyAsync();
+        }
         public async Task<Estudiante> AddAsync(Estudiante estudiante)
         {
             _context.Estudiantes.Add(estudiante);

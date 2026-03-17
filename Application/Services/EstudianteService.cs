@@ -18,6 +18,10 @@ namespace Application.Services
         public async Task<Estudiante> CreateAsync(Estudiante estudiante)
         {
             Validar(estudiante);
+            var cedulaEnUso = await _repo.CedulaExistsAsync(estudiante.cedula);
+            if (cedulaEnUso)
+                throw new ArgumentException("La cédula ya existe");
+
             estudiante.id = 0; // seguridad
             return await _repo.AddAsync(estudiante);
         }
@@ -25,6 +29,11 @@ namespace Application.Services
         {
             if (id != estudiante.id) throw new ArgumentException("Id no coincide");
             Validar(estudiante);
+
+            var cedulaEnUso = await _repo.CedulaExistsAsync(estudiante.cedula, estudiante.id);
+            if (cedulaEnUso)
+                throw new ArgumentException("La cédula ya existe");
+
             await _repo.UpdateAsync(estudiante);
         }
         public Task DeleteAsync(int id)

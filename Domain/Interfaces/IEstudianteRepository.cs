@@ -9,6 +9,7 @@ namespace Domain.Interfaces
     {
         Task<List<Estudiante>> GetAllAsync();
         Task<Estudiante?> GetByIdAsync(int id);
+        Task<bool> CedulaExistsAsync(string cedula, int? excludingId = null);
         Task<Estudiante> AddAsync(Estudiante estudiante);
         Task UpdateAsync(Estudiante estudiante);
         Task DeleteAsync(int id);
